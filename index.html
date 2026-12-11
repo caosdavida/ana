@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090811">
+<title>Minha Rosa — Ana 🌹</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #321a29 0%,
+    #170d18 48%,
+    #07060c 100%
+  );
+  color: #fff;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffe4ed;
+  animation: twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .15;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 18px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  color: #ff9eb7;
+  text-shadow: 0 0 25px #e83265;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #d3c8df;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.garden {
+  width: 300px;
+  max-width: 100%;
+  height: 365px;
+  position: relative;
+  margin: 12px auto 0;
+}
+
+.ground {
+  position: absolute;
+  bottom: 25px;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(
+    90deg, transparent, #77964c, transparent
+  );
+}
+
+.stem {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  width: 9px;
+  height: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #28532c, #83b64d);
+  transform: translateX(-50%);
+  transition: height 3.1s ease;
+}
+
+.garden.grow .stem {
+  height: 218px;
+}
+
+.leaf {
+  position: absolute;
+  width: 76px;
+  height: 36px;
+  opacity: 0;
+  background: linear-gradient(135deg, #9acb58, #28642e);
+  border-radius: 100% 0 100% 0;
+  transition: opacity 1s;
+}
+
+.leaf.left {
+  left: calc(50% - 75px);
+  bottom: 125px;
+  transform: rotate(13deg);
+}
+
+.leaf.right {
+  right: calc(50% - 78px);
+  bottom: 178px;
+  transform: rotate(190deg);
+}
+
+.garden.grow .leaf {
+  opacity: 1;
+  transition-delay: 1.8s;
+}
+
+/* Rosa */
+
+.flower {
+  position: absolute;
+  left: 50%;
+  bottom: 220px;
+  width: 170px;
+  height: 140px;
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% 100%;
+  transition: transform 2s cubic-bezier(.2, 1.45, .5, 1);
+  filter: drop-shadow(0 0 20px #e8326555);
+}
+
+.garden.bloom .flower {
+  transform: translateX(-50%) scale(1);
+}
+
+.rose {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.petal {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  border-radius: 48% 52% 45% 45%;
+  background: linear-gradient(
+    145deg,
+    #ff7795,
+    #d71949 45%,
+    #75001d 100%
+  );
+  box-shadow:
+    inset 2px 2px 6px #ffb1c355,
+    inset -4px -5px 10px #53001666;
+}
+
+.petal.outer {
+  width: 75px;
+  height: 105px;
+  z-index: 1;
+}
+
+.petal.middle {
+  width: 60px;
+  height: 100px;
+  z-index: 2;
+  background: linear-gradient(
+    135deg, #ff537b, #c40035, #76001f
+  );
+}
+
+.petal.inner {
+  width: 42px;
+  height: 85px;
+  z-index: 3;
+  background: linear-gradient(
+    135deg, #ff91a9, #e21b4d, #970029
+  );
+}
+
+.petal.center {
+  width: 28px;
+  height: 72px;
+  z-index: 4;
+  background: linear-gradient(
+    135deg, #ff7a99, #a5002c
+  );
+}
+
+.sepal {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 55px;
+  height: 25px;
+  background: linear-gradient(#4e923a, #234d27);
+  border-radius: 0 0 80% 80%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+/* Carta */
+
+.message {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #f8e0e7;
+  font-size: 18px;
+  line-height: 1.9;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(18px);
+  transition: opacity 2s, transform 2s, max-height 2s;
+}
+
+.message.show {
+  opacity: 1;
+  max-height: 4000px;
+  transform: translateY(0);
+  margin-top: 25px;
+  margin-bottom: 17px;
+}
+
+.message h2 {
+  color: #ff9eb7;
+  font-size: 26px;
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+
+.message p {
+  margin-bottom: 20px;
+}
+
+.message strong {
+  color: #ff9eb7;
+  font-weight: normal;
+}
+
+.signature {
+  font-style: italic;
+  color: #ff9eb7;
+  font-size: 21px;
+}
+
+/* Botões */
+
+button {
+  border: 1px solid #ff789b;
+  background: linear-gradient(135deg, #7d1635, #c52b56);
+  color: #fff;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #e8326588;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+footer {
+  margin-top: 22px;
+  color: #a38b9d;
+  font-size: 12px;
+}
+
+@media(max-width: 380px) {
+  .garden {
+    transform: scale(.9);
+    margin: -5px auto;
+  }
+
+  .message {
+    font-size: 16px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+
+<main>
+
+  <h1>Minha Rosa 🌹</h1>
+
+  <p class="subtitle">
+    Para Ana, a menina que merece ser eternizada em poesia.
+  </p>
+
+  <div class="garden" id="garden"
+       aria-label="Animação de uma rosa florescendo">
+
+    <div class="ground"></div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+
+    <div class="flower">
+      <div class="rose" id="rose"></div>
+      <div class="sepal"></div>
+    </div>
+
+  </div>
+
+  <button id="bloomButton">
+    Faça a rosa florescer
+  </button>
+
+  <div class="message" id="message" aria-live="polite">
+
+    <h2>Bela Ana.</h2>
+
+    <p>
+      Ana, se a beleza pudesse ser traduzida em palavras, talvez os poetas passassem séculos tentando descrever você e, ainda assim, nenhuma poesia seria suficiente. Seus olhos grandes carregam uma beleza que me faz esquecer do mundo ao meu redor, como se existisse um universo inteiro escondido dentro deles, esperando para ser descoberto.
+    </p>
+
+    <p>
+      Seu cabelo preto me lembra a imensidão da noite, e sua franja parece ter sido desenhada cuidadosamente por algum artista apaixonado. Seus lábios, tão perfeitamente simétricos, fazem-me pensar que até a natureza possui suas obras de arte favoritas. E a sua risada? Ah, Ana, se eu pudesse guardar um som pela eternidade, certamente escolheria o da sua felicidade.
+    </p>
+
+    <p>
+      Admiro até os pequenos detalhes, como o seu gosto por saltos altos e essa sua maneira tão particular de ser bonita sem precisar se esforçar. Existe algo em você que vai muito além da aparência, algo que torna sua presença agradável e sua ausência perceptível.
+    </p>
+
+    <p>
+      Se você fosse uma pintura, eu passaria horas contemplando cada detalhe. Se fosse uma música, jamais me cansaria de ouvi-la. Se fosse um livro, marcaria todas as páginas, pois não conseguiria escolher uma parte favorita.
+    </p>
+
+    <p>
+      Espero que, algum dia, você consiga se enxergar através dos meus olhos, porque talvez assim compreenda o quão encantadora é. Entre tantas coisas bonitas que existem neste mundo, você certamente é uma daquelas que merecem ser eternizadas em poesia.
+    </p>
+
+    <p>
+      E, se algum dia me faltarem palavras para descrever sua beleza, não será porque deixei de admirá-la, mas porque até o mais apaixonado dos poetas possui um vocabulário limitado diante de tamanha delicadeza.
+    </p>
+
+    <p class="signature">
+      para Ana. 
+    </p>
+
+  </div>
+
+  <button id="resetButton">
+    Florescer novamente ↻
+  </button>
+
+  <footer>
+    feito especialmente para Ana. ♡
+  </footer>
+
+</main>
+
+<script>
+
+/* Estrelas */
+
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 115; i++) {
+  const s = document.createElement('span');
+
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = Math.random() * 3 + 's';
+  s.style.opacity = Math.random();
+
+  stars.appendChild(s);
+}
+
+/* Construção das pétalas da rosa */
+
+const rose = document.getElementById('rose');
+
+const layers = [
+  {
+    type: 'outer',
+    angles: [-72, -48, -25, 0, 25, 48, 72]
+  },
+  {
+    type: 'middle',
+    angles: [-55, -30, -10, 15, 35, 55]
+  },
+  {
+    type: 'inner',
+    angles: [-35, -15, 10, 30]
+  },
+  {
+    type: 'center',
+    angles: [-12, 12]
+  }
+];
+
+layers.forEach(layer => {
+  layer.angles.forEach(angle => {
+    const petal = document.createElement('span');
+
+    petal.className = 'petal ' + layer.type;
+
+    petal.style.transform =
+      `translateX(-50%) rotate(${angle}deg)`;
+
+    rose.appendChild(petal);
+  });
+});
+
+/* Animação de florescimento */
+
+const garden = document.getElementById('garden');
+const message = document.getElementById('message');
+const bloomButton = document.getElementById('bloomButton');
+const resetButton = document.getElementById('resetButton');
+
+let timers = [];
+
+function clearTimers() {
+  timers.forEach(clearTimeout);
+  timers = [];
+}
+
+function bloom() {
+  clearTimers();
+
+  garden.classList.remove('grow', 'bloom');
+  message.classList.remove('show');
+
+  void garden.offsetWidth;
+
+  garden.classList.add('grow');
+
+  timers.push(setTimeout(() => {
+    garden.classList.add('bloom');
+  }, 1900));
+
+  timers.push(setTimeout(() => {
+    message.classList.add('show');
+  }, 3700));
+}
+
+function resetFlower() {
+  clearTimers();
+
+  garden.classList.remove('grow', 'bloom');
+  message.classList.remove('show');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+bloomButton.addEventListener('click', bloom);
+resetButton.addEventListener('click', resetFlower);
+
+</script>
+
+</body>
+</html>
